@@ -1,0 +1,163 @@
+{
+  "info": {
+    "name": "Student Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "admin",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "admin123",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/admin/login"
+      }
+    },
+    {
+      "name": "Admit Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha Verma\",\n  \"dateOfBirth\": \"2002-05-10\",\n  \"gender\": \"FEMALE\",\n  \"studentCode\": \"STU001\",\n  \"addresses\": [\n    {\n      \"type\": \"PERMANENT\",\n      \"line1\": \"House 12\",\n      \"line2\": \"MG Road\",\n      \"city\": \"Bengaluru\",\n      \"state\": \"Karnataka\",\n      \"postalCode\": \"560001\"\n    }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/api/admin/students"
+      }
+    },
+    {
+      "name": "Create Course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"Java Backend Development\",\n  \"description\": \"Backend development using Java and Spring Boot\",\n  \"courseType\": \"ONLINE\",\n  \"duration\": \"12 weeks\",\n  \"topics\": [\"Java\", \"Spring Boot\", \"JPA\", \"REST API\"]\n}"
+        },
+        "url": "{{baseUrl}}/api/admin/courses"
+      }
+    },
+    {
+      "name": "Assign Course To Student",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/admin/students/1/courses/1"
+      }
+    },
+    {
+      "name": "Search Students By Name",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/students/search?name=Asha"
+      }
+    },
+    {
+      "name": "Students By Course",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/courses/1/students"
+      }
+    },
+    {
+      "name": "Validate Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentCode\": \"STU001\",\n  \"dateOfBirth\": \"2002-05-10\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/student/validate"
+      }
+    },
+    {
+      "name": "Update Student Profile",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"asha@example.com\",\n  \"mobileNumber\": \"9876543210\",\n  \"fatherName\": \"Raj Verma\",\n  \"motherName\": \"Neeta Verma\",\n  \"addresses\": [\n    {\n      \"type\": \"CURRENT\",\n      \"line1\": \"Apartment 44\",\n      \"line2\": \"Indiranagar\",\n      \"city\": \"Bengaluru\",\n      \"state\": \"Karnataka\",\n      \"postalCode\": \"560038\"\n    }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/api/student/STU001/profile?dateOfBirth=2002-05-10"
+      }
+    },
+    {
+      "name": "Assigned Courses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/student/STU001/courses?dateOfBirth=2002-05-10"
+      }
+    },
+    {
+      "name": "Search Course By Name",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/student/courses/search/by-name?query=Java"
+      }
+    },
+    {
+      "name": "Search Course By Topic",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/student/courses/search/by-topic?topic=Spring"
+      }
+    },
+    {
+      "name": "Leave Course",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/student/STU001/courses/1?dateOfBirth=2002-05-10"
+      }
+    }
+  ]
+}
